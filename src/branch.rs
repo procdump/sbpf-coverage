@@ -201,7 +201,7 @@ pub fn get_branches(
                         }
                     }
                     let Some(Some(mut next_pc)) =
-                        regs.get(i + 1).map(|regs| regs[11].checked_shl(3))
+                        regs.get(i + 1).map(|regs| (regs[11] & 0xffffffff).checked_shl(3))
                     else {
                         continue;
                     };

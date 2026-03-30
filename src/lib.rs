@@ -370,7 +370,7 @@ fn read_vaddrs(regs_path: &Path) -> Result<(Vaddrs, Regs)> {
         }
 
         // NB: the pc is instruction indexed, not byte indexed, keeps it aligned to 8 bytes - hence << 3 -> *8
-        let vaddr = data_trace[11] << 3;
+        let vaddr = (data_trace[11] & 0xffffffff) << 3;
 
         vaddrs.push(vaddr);
         regs.push(data_trace);
